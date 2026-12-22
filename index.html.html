@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operación 26–27 | Revelación</title>
+  <style>
+    :root {
+      --bg: #f6f2ec;
+      --card: #fdfbf8;
+      --soft: #f5efe8;
+      --ink: #2b2421;
+      --muted: #766c65;
+      --terra: #c97d5d;
+      --terra-dark: #b26748;
+      --wine: #8c3d42;
+      --charcoal: #363230;
+      --border: #e8dfd5;
+      --gold: #d8b674;
+      --ok: #2f6f4e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px 14px 64px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      margin-top: 14px;
+      box-shadow: 0 10px 28px rgba(43, 36, 33, 0.05);
+    }
+
+    .handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: #e4d5c3;
+      margin: 0 auto 18px;
+    }
+
+    .gift-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .lock-badge {
+      width: 72px;
+      height: 72px;
+      margin: 8px auto 18px;
+      border-radius: 999px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .kicker {
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terra-dark);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.18;
+      text-align: center;
+      margin: 0 0 18px;
+    }
+    h1 em { font-style: italic; color: var(--wine); }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.18;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 19px;
+      margin: 20px 0 8px;
+    }
+
+    .letter-box {
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 15px;
+      line-height: 1.62;
+      color: #3d3531;
+      white-space: pre-line;
+    }
+    .letter-box p { margin: 0 0 12px; }
+    .letter-box p:last-child { margin-bottom: 0; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      background: #eef1ee;
+      color: #6b756d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .lock-tag {
+      display: inline-block;
+      background: #f6ebe6;
+      color: var(--terra-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .lock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 22px; height: 5px; border-radius: 999px; background: #ece5dc; }
+    .dot.active { background: var(--terra); }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+    .inline-hint {
+      text-align: center;
+      color: #8b7b72;
+      font-size: 13px;
+      margin: 0 0 16px;
+      min-height: 18px;
+    }
+
+    .clue-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      color: #4a413c;
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    .row { display: flex; gap: 10px; margin-top: 16px; }
+
+    input[type="text"] {
+      width: 100%;
+      height: 52px;
+      border-radius: 16px;
+      border: 1.5px solid #dfb7a4;
+      background: #fff;
+      font-size: 15.5px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 16px;
+    }
+    .center-input { text-align: center; }
+    input[type="text"]::placeholder { color: #a79e97; }
+    input[type="text"]:focus { border-color: var(--terra-dark); }
+
+    .btn-terra {
+      height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--terra);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-terra:hover { background: var(--terra-dark); }
+    .btn-full { width: 100%; margin-top: 18px; }
+
+    .btn-dark {
+      width: 100%;
+      height: 52px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hotel-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .hotel-btn:hover { background: var(--soft); }
+
+    .help-link {
+      display: inline-block;
+      margin-top: 14px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #7c726b;
+      font-size: 13.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .help-center { display: block; width: 100%; text-align: center; text-decoration: none; }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .prog-track {
+      height: 6px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--terra);
+      transition: width 0.3s ease;
+    }
+
+    .scratch-wrap {
+      position: relative;
+      margin-top: 14px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+    .scratch-under {
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .scratch-title {
+      color: var(--terra-dark);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    canvas#scratch {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .pct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .feedback {
+      font-size: 13.5px;
+      min-height: 18px;
+      margin-top: 10px;
+      color: var(--wine);
+    }
+    .feedback.center { text-align: center; }
+    .feedback.ok { color: var(--ok); font-weight: 600; }
+
+    .final-item {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .secret-box {
+      background: #f6ebe6;
+      border: 1px solid #e7cfc3;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #46322c;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    .checklist label:last-child { border-bottom: 0; }
+
+    .footer-reset {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .ghost-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- PORTADA -->
+    <section class="card" id="view-intro">
+      <div class="handle"></div>
+      <div class="gift-badge">🎁</div>
+      <p class="kicker">22 de diciembre · Cuenta atrás</p>
+      <h1>Misión desbloqueada:<br /><em>Operación 26–27</em></h1>
+      <div class="letter-box">
+        <p><strong>Hola, gordi.</strong></p>
+        <p>Tu regalo de Navidad y de nuestro primer aniversario adelantado <strong>empieza hoy</strong>. Tienes 4 días para ir haciéndote a la idea… aunque no te lo voy a contar todo de golpe.</p>
+        <p>Si superas el candado, te chivo a dónde nos vamos.</p>
+      </div>
+      <button class="btn-terra btn-full" type="button" onclick="startClues()">Empezar misión →</button>
+    </section>
+
+    <!-- 3 PREGUNTAS INICIALES -->
+    <section class="card hidden" id="view-clue">
+      <div class="handle"></div>
+      <div class="top-bar">
+        <span class="step-pill" id="pill">Pista 1 de 3</span>
+        <div class="dots">
+          <span class="dot" id="d0"></span>
+          <span class="dot" id="d1"></span>
+          <span class="dot" id="d2"></span>
+        </div>
+      </div>
+      <div class="lock-badge">🔒</div>
+      <h2 class="center-input" id="question" style="text-align:center;"></h2>
+      <p class="sub" id="subtitle"></p>
+      <p class="inline-hint" id="inlineHint"></p>
+      <input id="answerInput" class="center-input" type="text" placeholder="Escribe tu respuesta..." autocomplete="off" />
+      <button class="btn-dark" type="button" onclick="checkClue()">Comprobar clave</button>
+      <div class="feedback center" id="clueFb"></div>
+      <button class="help-link help-center" type="button" onclick="showExtraHelp()">¿Necesitas una ayudita? Pulsa aquí</button>
+    </section>
+
+    <!-- TABLERO DE LOS 3 CANDADOS -->
+    <div class="hidden" id="view-board">
+      <section class="card">
+        <div class="prog-top">
+          <span>Candados desbloqueados</span>
+          <strong id="progText">0 / 3</strong>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progBar"></div></div>
+      </section>
+
+      <!-- CANDADO 1 -->
+      <section class="card" id="lock1">
+        <div class="lock-head">
+          <span class="lock-tag">Candado 1 · El destino</span>
+          <span id="icon1">🔒</span>
+        </div>
+        <h2>Adivina el destino</h2>
+        <div class="clue-box">
+          <span>🌊</span>
+          <span>Una bahía con forma de concha, el Peine del Viento y pintxos para disfrutar sin reloj.</span>
+        </div>
+        <div class="clue-box">
+          <span>✨</span>
+          <span>Cerquita de casa, perfecto para celebrar nuestro aniversario el finde que viene.</span>
+        </div>
+        <div class="row">
+          <input id="destInput" type="text" placeholder="Escribe aquí el destino..." autocomplete="off" />
+          <button class="btn-terra" type="button" onclick="checkDest()">Abrir</button>
+        </div>
+        <button class="help-link" type="button" onclick="toggleHint('hint1')">¿Necesitas una pista?</button>
+        <div class="clue-box hidden" id="hint1">
+          <span>💡</span>
+          <span>Donostia / San Sebastián.</span>
+        </div>
+        <div class="feedback" id="destFb"></div>
+      </section>
+
+      <!-- CANDADO 2 -->
+      <section class="card" id="lock2">
+        <div class="lock-head">
+          <span class="lock-tag">Candado 2 · Dónde dormimos</span>
+          <span id="icon2">🔒</span>
+        </div>
+        <h2>Noche de película</h2>
+        <div class="clue-box">
+          <span>🎬</span>
+          <span>En una ciudad famosa por su festival internacional, nuestro hotel rinde homenaje al séptimo arte y ocupa el lugar de unos míticos cines del barrio de Amara.</span>
+        </div>
+        <button class="hotel-btn" type="button" onclick="checkHotel(false)">
+          <span>🏛️ Hotel Londres y de Inglaterra</span><span>→</span>
+        </button>
+        <button class="hotel-btn" type="button" onclick="checkHotel(true)">
+          <span>🎥 Hotel Zinema 7</span><span>→</span>
+        </button>
+        <button class="hotel-btn" type="button" onclick="checkHotel(false)">
+          <span>🌊 Hotel Villa Favorita</span><span>→</span>
+        </button>
+        <button class="help-link" type="button" onclick="toggleHint('hint2')">¿Necesitas una pista?</button>
+        <div class="clue-box hidden" id="hint2">
+          <span>💡</span>
+          <span>Su nombre lleva la palabra "Zinema".</span>
+        </div>
+        <div class="feedback" id="hotelFb"></div>
+      </section>
+
+      <!-- CANDADO 3 -->
+      <section class="card" id="lock3">
+        <div class="lock-head">
+          <span class="lock-tag">Candado 3 · La cena</span>
+          <span id="icon3">🔒</span>
+        </div>
+        <h2>Rasca para descubrir el menú</h2>
+        <p class="sub" style="text-align:left; margin:0;">Frota con el dedo la tarjeta dorada hasta despejar al menos el 65% para ver la pista secreta:</p>
+        <div class="scratch-wrap">
+          <div class="scratch-under">
+            <div class="scratch-title">🔥 Pista desbloqueada:</div>
+            <div style="color:#4a413c; font-size:15px;">Brasa lenta, buen corte de carne para compartir en el centro, croquetas caseras y un clásico de toda la vida en lo Viejo.</div>
+          </div>
+          <canvas id="scratch"></canvas>
+        </div>
+        <div class="pct-row">
+          <span id="scratchFb" class="feedback" style="margin:0;"></span>
+          <span id="pct">Despejado: 0%</span>
+        </div>
+        <button class="help-link" type="button" onclick="toggleHint('hint3')">¿Necesitas una pista?</button>
+        <div class="clue-box hidden" id="hint3">
+          <span>💡</span>
+          <span>Es una cena pensada para brindar en la Parte Vieja.</span>
+        </div>
+      </section>
+
+      <!-- CARTA Y CIERRE FINAL -->
+      <section class="card hidden" id="finalCard">
+        <div class="lock-head">
+          <span class="lock-tag">Misión completada</span>
+          <span>✨</span>
+        </div>
+        <h2>26–27 de diciembre</h2>
+        <div class="final-item"><strong>Destino:</strong> Donostia / San Sebastián</div>
+        <div class="final-item"><strong>Alojamiento:</strong> Hotel Zinema 7</div>
+        <div class="final-item"><strong>Cena:</strong> Sorpresa en la Parte Vieja</div>
+
+        <div class="secret-box">
+          <strong>🤫 Nota extra para el día 26:</strong> Hay una sorpresa guardada que todavía no te voy a contar… solo te diré que por eso te pido bañador y chanclas en la maleta.
+        </div>
+
+        <h3>Maleta</h3>
+        <div class="checklist">
+          <label><input type="checkbox" /> Ropa cómoda para caminar</label>
+          <label><input type="checkbox" /> Algo para cenar</label>
+          <label><input type="checkbox" /> Abrigo</label>
+          <label><input type="checkbox" /> Bañador y chanclas</label>
+        </div>
+
+        <h3>Carta</h3>
+        <div class="letter-box">Gordi,
+
+De todo lo que he preparado para estos días, lo que más ilusión me hace no es el sitio ni el plan, sino poder mirarte y saber que estamos juntos. Gracias por este año tan bonito, por la calma que me das, por cómo me cuidas y por hacer que cualquier rato contigo se me quede grabado.
+
+El 26 nos vamos a disfrutar sin prisa, a brindar por lo que hemos construido y a guardar un recuerdo más para los dos.
+
+De tu Pandita.</div>
+      </section>
+
+      <div class="footer-reset">
+        <button class="ghost-btn" type="button" onclick="resetAll()">Reiniciar sorpresa</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sorpresa_26_diciembre_v13';
+    const clues = [
+      {
+        question: '¿En qué mes empezó nuestra historia frente al Puente Colgante?',
+        subtitle: 'Una fecha fácil para ir calentando motores.',
+        inlineHint: '',
+        extraHelp: 'Es el primer mes del año.',
+        accept: v => ['enero', '01', '1'].includes(v)
+      },
+      {
+        question: 'Nuestro apodo más adorable después de ver Kung Fu Panda…',
+        subtitle: '',
+        inlineHint: 'Pista: empieza por P y es muy blandito.',
+        extraHelp: 'Tiene 7 letras y rima con "manita".',
+        accept: v => v.includes('pandita')
+      },
+      {
+        question: 'Introduce los días de nuestra escapada en formato DD-DD',
+        subtitle: '',
+        inlineHint: 'Pista: justo después de Navidad.',
+        extraHelp: 'Son dos días seguidos de diciembre.',
+        accept: v => v.replace(/\s+/g, '') === '26-27'
+      }
+    ];
+
+    const state = {
+      view: 'intro', // intro | clue | board
+      clueIdx: 0,
+      locks: { dest: false, hotel: false, scratch: false }
+    };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.view) state.view = p.view;
+        if (typeof p.clueIdx === 'number') state.clueIdx = p.clueIdx;
+        if (p.locks) Object.assign(state.locks, p.locks);
+      } catch (_) {}
+    }
+
+    function applyView() {
+      document.getElementById('view-intro').classList.toggle('hidden', state.view !== 'intro');
+      document.getElementById('view-clue').classList.toggle('hidden', state.view !== 'clue');
+      document.getElementById('view-board').classList.toggle('hidden', state.view !== 'board');
+      if (state.view === 'clue') renderClue();
+      if (state.view === 'board') {
+        updateProgress();
+        initScratch();
+      }
+    }
+
+    function startClues() {
+      state.view = 'clue';
+      state.clueIdx = 0;
+      saveState();
+      applyView();
+    }
+
+    function renderClue() {
+      const c = clues[state.clueIdx];
+      document.getElementById('pill').textContent = `Pista ${state.clueIdx + 1} de 3`;
+      [0, 1, 2].forEach(i => document.getElementById(`d${i}`).classList.toggle('active', i <= state.clueIdx));
+      document.getElementById('question').textContent = c.question;
+      document.getElementById('subtitle').textContent = c.subtitle;
+      document.getElementById('subtitle').classList.toggle('hidden', !c.subtitle);
+      document.getElementById('inlineHint').textContent = c.inlineHint;
+      document.getElementById('answerInput').value = '';
+      document.getElementById('clueFb').textContent = '';
+      document.getElementById('clueFb').className = 'feedback center';
+      document.getElementById('answerInput').focus();
+    }
+
+    function showExtraHelp() {
+      const fb = document.getElementById('clueFb');
+      fb.textContent = clues[state.clueIdx].extraHelp;
+      fb.className = 'feedback center';
+    }
+
+    function checkClue() {
+      const raw = document.getElementById('answerInput').value.trim().toLowerCase();
+      const fb = document.getElementById('clueFb');
+      if (clues[state.clueIdx].accept(raw)) {
+        fb.textContent = '¡Correcto!';
+        fb.className = 'feedback center ok';
+        setTimeout(() => {
+          state.clueIdx++;
+          if (state.clueIdx < clues.length) {
+            saveState();
+            renderClue();
+          } else {
+            state.view = 'board';
+            saveState();
+            applyView();
+          }
+        }, 260);
+      } else {
+        fb.textContent = 'Casi… revisa la clave e inténtalo otra vez.';
+        fb.className = 'feedback center';
+      }
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function updateProgress() {
+      const n = Object.values(state.locks).filter(Boolean).length;
+      document.getElementById('progText').textContent = `${n} / 3`;
+      document.getElementById('progBar').style.width = `${(n / 3) * 100}%`;
+      if (state.locks.dest) {
+        document.getElementById('icon1').textContent = '🔓';
+        document.getElementById('destFb').textContent = '¡Candado 1 abierto!';
+        document.getElementById('destFb').className = 'feedback ok';
+      }
+      if (state.locks.hotel) {
+        document.getElementById('icon2').textContent = '🔓';
+        document.getElementById('hotelFb').textContent = '¡Candado 2 abierto! Hotel Zinema 7.';
+        document.getElementById('hotelFb').className = 'feedback ok';
+      }
+      if (state.locks.scratch) {
+        document.getElementById('icon3').textContent = '🔓';
+        document.getElementById('scratchFb').textContent = '¡Candado 3 abierto!';
+        document.getElementById('scratchFb').className = 'feedback ok';
+        document.getElementById('pct').textContent = 'Despejado: 100%';
+      }
+      if (n === 3) document.getElementById('finalCard').classList.remove('hidden');
+    }
+
+    function checkDest() {
+      const v = document.getElementById('destInput').value.trim().toLowerCase();
+      const fb = document.getElementById('destFb');
+      if (['donostia', 'donosti', 'san sebastian', 'san sebastián'].some(k => v.includes(k))) {
+        state.locks.dest = true;
+        saveState();
+        updateProgress();
+      } else {
+        fb.textContent = 'No es ese, inténtalo otra vez.';
+        fb.className = 'feedback';
+      }
+    }
+
+    function checkHotel(ok) {
+      const fb = document.getElementById('hotelFb');
+      if (ok) {
+        state.locks.hotel = true;
+        saveState();
+        updateProgress();
+      } else {
+        fb.textContent = 'Ese no es el de los cines de Amara.';
+        fb.className = 'feedback';
+      }
+    }
+
+    const canvas = document.getElementById('scratch');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    function initScratch() {
+      if (state.locks.scratch) {
+        canvas.style.display = 'none';
+        return;
+      }
+      canvas.style.display = 'block';
+      const r = canvas.parentElement.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      canvas.width = r.width;
+      canvas.height = r.height;
+      ctx.globalCompositeOperation = 'source-over';
+      const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      g.addColorStop(0, '#dfc082');
+      g.addColorStop(1, '#c2984b');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function scratchAt(cx, cy) {
+      if (state.locks.scratch) return;
+      const r = canvas.getBoundingClientRect();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(cx - r.left, cy - r.top, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0;
+      for (let i = 3; i < img.length; i += 4) if (img[i] === 0) clear++;
+      const pct = Math.round((clear / (img.length / 4)) * 100);
+      document.getElementById('pct').textContent = `Despejado: ${pct}%`;
+
+      if (pct >= 65) {
+        state.locks.scratch = true;
+        canvas.style.display = 'none';
+        saveState();
+        updateProgress();
+      }
+    }
+
+    canvas.addEventListener('pointerdown', e => { drawing = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointermove', e => { if (drawing) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+    window.addEventListener('resize', () => { if (state.view === 'board') initScratch(); });
+
+    document.getElementById('answerInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkClue(); });
+    document.getElementById('destInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkDest(); });
+
+    function resetAll() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      state.view = 'intro';
+      state.clueIdx = 0;
+      state.locks = { dest: false, hotel: false, scratch: false };
+      document.getElementById('finalCard').classList.add('hidden');
+      document.getElementById('icon1').textContent = '🔒';
+      document.getElementById('icon2').textContent = '🔒';
+      document.getElementById('icon3').textContent = '🔒';
+      document.getElementById('destFb').textContent = '';
+      document.getElementById('hotelFb').textContent = '';
+      document.getElementById('scratchFb').textContent = '';
+      document.getElementById('destInput').value = '';
+      document.getElementById('pct').textContent = 'Despejado: 0%';
+      applyView();
+    }
+
+    loadState();
+    applyView();
+  </script>
+</body>
+</html>
